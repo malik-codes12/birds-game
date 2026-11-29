@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #10002b,
+        #240046,
+        #3c096c,
+        #10002b
+    );
+    background-size: 300% 300%;
+    animation: backgroundMove 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+    color: white;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.game-container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 38px;
+    color: #00f5ff;
+    text-shadow: 0 0 10px #00f5ff,
+                 0 0 25px #00f5ff;
+    margin-bottom: 10px;
+    animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 10px #00f5ff;
+    }
+    to {
+        text-shadow: 0 0 25px #ff00e6,
+                     0 0 40px #00f5ff;
+    }
+}
+
+header p {
+    color: #e0c3fc;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.score-box {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid #00f5ff;
+    border-radius: 15px;
+    padding: 12px 30px;
+    min-width: 125px;
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.score-box span {
+    color: #00f5ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.score-box h2 {
+    font-size: 28px;
+    margin-top: 5px;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    border: 3px solid #00f5ff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 20px #00f5ff,
+                0 0 45px rgba(255, 0, 230, 0.4);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #170b3b;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(12, 0, 35, 0.78);
+    padding: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.hidden {
+    display: none;
+}
+
+.popup {
+    width: 100%;
+    max-width: 300px;
+    padding: 25px 15px;
+    border: 2px solid #ff00e6;
+    border-radius: 22px;
+    background: rgba(38, 0, 75, 0.9);
+    box-shadow: 0 0 20px #ff00e6;
+    animation: popupAnimation 0.6s ease;
+}
+
+@keyframes popupAnimation {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.bird-icon {
+    font-size: 65px;
+    margin-bottom: 12px;
+    animation: birdFloat 1.5s ease-in-out infinite;
+}
+
+@keyframes birdFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+.popup h2 {
+    color: #00f5ff;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.popup p {
+    color: #f3d9ff;
+    margin: 10px 0;
+}
+
+.popup h1 {
+    color: #ffe600;
+    font-size: 45px;
+    text-shadow: 0 0 15px #ffe600;
+}
+
+button {
+    border: none;
+    padding: 14px 22px;
+    margin-top: 15px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00f5ff, #ff00e6);
+    color: #18002e;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #00f5ff;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ff00e6;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.instructions {
+    margin: 25px auto;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 0, 230, 0.6);
+    border-radius: 15px;
+    max-width: 400px;
+    text-align: left;
+    box-shadow: 0 0 15px rgba(255, 0, 230, 0.15);
+}
+
+.instructions h3 {
+    text-align: center;
+    color: #ffe600;
+    margin-bottom: 12px;
+}
+
+.instructions p {
+    font-size: 14px;
+    margin: 9px 0;
+    color: #f3d9ff;
+}
+
+footer {
+    color: #cdb4db;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 450px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    .score-box {
+        padding: 10px 20px;
+    }
+
+    .score-box h2 {
+        font-size: 23px;
+    }
+
+    .instructions {
+        padding: 14px;
+    }
+}

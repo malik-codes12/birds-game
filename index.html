@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Flying Bird Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <header>
+            <h1>🐦 NEON BIRD</h1>
+            <p>Fly High • Avoid Obstacles • Beat Your Score!</p>
+        </header>
+
+        <div class="score-board">
+            <div class="score-box">
+                <span>🏆 SCORE</span>
+                <h2 id="score">0</h2>
+            </div>
+
+            <div class="score-box">
+                <span>⭐ BEST</span>
+                <h2 id="best">0</h2>
+            </div>
+        </div>
+
+        <div class="game-area">
+
+            <canvas id="gameCanvas" width="400" height="550"></canvas>
+
+            <div class="overlay" id="startScreen">
+                <div class="popup">
+                    <div class="bird-icon">🐦</div>
+                    <h2>Ready to Fly?</h2>
+                    <p>Tap or press SPACE to fly!</p>
+                    <button id="startBtn">START GAME 🚀</button>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="gameOverScreen">
+                <div class="popup">
+                    <div class="bird-icon">💫</div>
+                    <h2>GAME OVER!</h2>
+                    <p>Your Score</p>
+                    <h1 id="finalScore">0</h1>
+                    <p id="resultMessage">Great try!</p>
+                    <button id="restartBtn">PLAY AGAIN 🔄</button>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="winScreen">
+                <div class="popup">
+                    <div class="bird-icon">🏆</div>
+                    <h2>AMAZING!</h2>
+                    <p>You reached 20 points!</p>
+                    <h1 id="winScore">20</h1>
+                    <button id="winRestartBtn">PLAY AGAIN 🚀</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="instructions">
+            <h3>🎮 HOW TO PLAY</h3>
+            <p>🖱️ Click or tap to make the bird fly.</p>
+            <p>⌨️ Press SPACE or ↑ Arrow to fly.</p>
+            <p>🚧 Avoid the neon obstacles.</p>
+            <p>⭐ Pass obstacles to earn points.</p>
+        </div>
+
+        <footer>
+            Made with 💜 HTML, CSS & JavaScript
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
